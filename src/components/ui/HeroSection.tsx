@@ -16,6 +16,7 @@ import {
 import { Link } from "react-router-dom";
 import BlueprintBlobBackground from "./BlueprintBlobBackground";
 import AirtechMotor3DViewer from "./AirtechMotor3DViewer";
+import SafeRender from '@/components/ui/SafeRender';
 
 // ─── PSRS Rock Drills Product Showcase Slides (Core Machinery Itinerary) ────
 const SLIDES = [
@@ -263,6 +264,11 @@ export default function HeroSection() {
             {/* ── LEFT COLUMN (6 cols): Specifications & Call to Action ── */}
             <div className="lg:col-span-6 flex flex-col justify-center pointer-events-auto space-y-4">
               
+              {/* Page heading: the business name, so search engines tie the home page to it */}
+              <h1 className="font-heading text-sm font-bold text-brand-charcoal tracking-wide">
+                PSRS Rock Drills, Hyderabad
+              </h1>
+
               {/* Header Badge Row with Handshake Emblem */}
               <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red text-white font-mono text-[10px] font-bold tracking-widest uppercase shadow-sm shadow-brand-red/20">
@@ -297,7 +303,7 @@ export default function HeroSection() {
               {/* Main Machine Name Headline */}
               <div className="min-h-[78px] flex items-center">
                 <AnimatePresence mode="wait">
-                  <motion.h1
+                  <motion.h2
                     key={`title-${current}`}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -306,7 +312,7 @@ export default function HeroSection() {
                     className="font-display font-black text-brand-charcoal text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.1]"
                   >
                     {activeSlide.name}
-                  </motion.h1>
+                  </motion.h2>
                 </AnimatePresence>
               </div>
 
@@ -523,11 +529,13 @@ export default function HeroSection() {
           style={{ opacity: viewerOpacity, zIndex: 10 }}
           className="absolute inset-0 pointer-events-none"
         >
-          <AirtechMotor3DViewer
-            scrollProgress={rawScrollVal}
-            renderMode={renderMode}
-            activeHotspotId={activeHotspotId}
-          />
+          <SafeRender>
+            <AirtechMotor3DViewer
+              scrollProgress={rawScrollVal}
+              renderMode={renderMode}
+              activeHotspotId={activeHotspotId}
+            />
+          </SafeRender>
         </motion.div>
 
         {/* ══════════════════════════════════════════════════════════════

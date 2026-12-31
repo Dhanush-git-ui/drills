@@ -11,13 +11,15 @@ import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import Inventory from '@/pages/Inventory';
 import Brochure from '@/pages/Brochure';
+import { applySeo } from '@/seo';
 import CompanyLogo from '@/components/brochure/CompanyLogo';
 
-// Scroll to top helper on route change
-function ScrollToTop() {
+// Scroll to top and update the page title on route change
+function RouteEffects() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    applySeo(pathname);
   }, [pathname]);
   return null;
 }
@@ -27,10 +29,12 @@ function AppContent() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { quoteItems } = useQuote();
-  const location = useLocation();
+  const { pathname } = useLocation();
+  // Static hosts add a trailing slash (/about/), so compare without it.
+  const currentPath = pathname.replace(/\/+$/, '') || '/';
 
-  const isBrochurePage = location.pathname === '/brochure';
-  const isHeroPage = location.pathname === '/' || location.pathname === '/about';
+  const isBrochurePage = currentPath === '/brochure';
+  const isHeroPage = currentPath === '/' || currentPath === '/about';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,7 +77,7 @@ function AppContent() {
                 { label: 'About Us', path: '/about' },
                 { label: 'Contact', path: '/contact' },
               ].map((link) => {
-                const isActive = location.pathname === link.path;
+                const isActive = currentPath === link.path;
                 return (
                   <Link
                     key={link.path}
@@ -136,7 +140,7 @@ function AppContent() {
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`py-2 border-b border-brand-lightgray transition-colors hover:text-brand-red ${
-                      location.pathname === link.path ? 'text-brand-red' : 'text-brand-charcoal'
+                      currentPath === link.path ? 'text-brand-red' : 'text-brand-charcoal'
                     }`}
                   >
                     {link.label}
@@ -248,7 +252,7 @@ function AppContent() {
           <div className="flex gap-6">
             <a href="#" className="hover:text-brand-red">Privacy Policy</a>
             <a href="#" className="hover:text-brand-red">Terms & Conditions</a>
-            <a href="#" className="hover:text-brand-red">Site Map</a>
+            <a href="/sitemap.xml" className="hover:text-brand-red">Site Map</a>
           </div>
         </div>
       </footer>
@@ -278,15 +282,21 @@ function AppContent() {
   );
 }
 
+export function AppShell() {
+  return (
+    <QuoteProvider>
+      <SmoothScroll>
+        <RouteEffects />
+        <AppContent />
+      </SmoothScroll>
+    </QuoteProvider>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <QuoteProvider>
-        <SmoothScroll>
-          <ScrollToTop />
-          <AppContent />
-        </SmoothScroll>
-      </QuoteProvider>
+      <AppShell />
     </BrowserRouter>
   );
 }

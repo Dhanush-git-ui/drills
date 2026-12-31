@@ -159,6 +159,8 @@ npm run dev
 npm run build
 ```
 
+The build also writes an HTML file for every page, plus `sitemap.xml`, so upload the **whole** `dist` folder to the host, not only `index.html`. Page titles and descriptions are in `src/seo.ts`.
+
 ### 5. Preview Production Build
 ```bash
 # Serves the compiled production bundle locally

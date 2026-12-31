@@ -2,6 +2,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, PerspectiveCamera, Environment, ContactShadows } from '@react-three/drei';
 import { useRef, useMemo, useState, Suspense } from 'react';
 import * as THREE from 'three';
+import SafeRender from '@/components/ui/SafeRender';
 
 /* ------------------------------------------------------------------ */
 /*  TEXTURE FACTORIES                                                   */
@@ -463,7 +464,7 @@ export default function RockDrill3DViewer() {
           </group>
 
           <ContactShadows position={[0, -0.32, 0]} opacity={0.6} scale={6} blur={2} far={1.5} />
-          <Environment preset="studio" />
+          <SafeRender><Environment preset="studio" /></SafeRender>
         </Suspense>
 
         <OrbitControls
