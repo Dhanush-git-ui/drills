@@ -5,6 +5,7 @@ import HeroSection from '@/components/ui/HeroSection';
 import Drill3DViewer from '@/components/ui/Drill3DViewer';
 import MagneticButton from '@/components/ui/MagneticButton';
 import { CATEGORIES } from '@/data/products';
+import SafeRender from '@/components/ui/SafeRender';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('raw');
@@ -178,7 +179,7 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-7 h-[320px] sm:h-[450px] lg:h-[550px] relative border border-brand-bordergray rounded-2xl bg-brand-softwhite">
-            <Drill3DViewer />
+            <SafeRender><Drill3DViewer /></SafeRender>
           </div>
         </div>
       </section>

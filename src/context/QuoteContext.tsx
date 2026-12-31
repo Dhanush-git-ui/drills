@@ -18,6 +18,7 @@ const QuoteContext = createContext<QuoteContextType | undefined>(undefined);
 
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [quoteItems, setQuoteItems] = useState<QuoteItem[]>(() => {
+    if (typeof window === 'undefined') return [];
     const saved = localStorage.getItem('psr_quote_builder');
     return saved ? JSON.parse(saved) : [];
   });
